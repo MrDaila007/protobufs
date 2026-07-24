@@ -3,6 +3,7 @@ syntax = "proto3";
 package meshtastic;
 
 import "meshtastic/atak.proto";
+import "meshtastic/bike_computer.proto";
 import "meshtastic/channel.proto";
 import "meshtastic/config.proto";
 
@@ -1052,6 +1053,11 @@ message ModuleConfig {
      * MeshBeacon module config
      */
     MeshBeaconConfig mesh_beacon = 17;
+
+    /*
+     * Bike computer wheel sensor and ride settings
+     */
+    BikeComputerConfig bike_computer = 18;
   }
 
   /*

@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package meshtastic;
 
+import "meshtastic/bike_computer.proto";
 /* trunk-ignore(buf-lint/COMPILE) */
 import "meshtastic/channel.proto";
 import "meshtastic/config.proto";
@@ -172,6 +173,11 @@ message AdminMessage {
      * Mesh Beacon module config
      */
     MESHBEACON_CONFIG = 16;
+
+    /*
+     * Bike computer module config
+     */
+    BIKECOMPUTER_CONFIG = 17;
   }
 
   enum BackupLocation {
@@ -538,6 +544,21 @@ message AdminMessage {
      * to carry passphrase bytes; that hack is retired.
      */
     LockdownAuth lockdown_auth = 104;
+
+    /*
+     * Request live bike computer ride metrics
+     */
+    bool get_bike_computer_metrics_request = 105;
+
+    /*
+     * Live bike computer ride metrics response
+     */
+    BikeComputerMetrics get_bike_computer_metrics_response = 106;
+
+    /*
+     * Execute a bike computer action (reset trip, start/stop ride, etc.)
+     */
+    BikeComputerAction bike_computer_action = 107;
   }
 }
 
