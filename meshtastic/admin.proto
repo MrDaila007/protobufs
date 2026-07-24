@@ -9,6 +9,7 @@ import "meshtastic/connection_status.proto";
 import "meshtastic/device_ui.proto";
 import "meshtastic/mesh.proto";
 import "meshtastic/module_config.proto";
+import "meshtastic/bike_computer.proto";
 
 option csharp_namespace = "Meshtastic.Protobufs";
 option go_package = "github.com/meshtastic/go/generated";
@@ -167,6 +168,16 @@ message AdminMessage {
      * TAK module config
      */
     TAK_CONFIG = 15;
+
+    /*
+     * Mesh Beacon module config
+     */
+    MESHBEACON_CONFIG = 16;
+
+    /*
+     * Bike computer module config
+     */
+    BIKECOMPUTER_CONFIG = 17;
   }
 
   enum BackupLocation {
@@ -521,6 +532,21 @@ message AdminMessage {
      * Parameters and sensor configuration
      */
     SensorConfig sensor_config = 103;
+
+    /*
+     * Request live bike computer ride metrics
+     */
+    bool get_bike_computer_metrics_request = 105;
+
+    /*
+     * Live bike computer ride metrics response
+     */
+    BikeComputerMetrics get_bike_computer_metrics_response = 106;
+
+    /*
+     * Execute a bike computer action (reset trip, start/stop ride, etc.)
+     */
+    BikeComputerAction bike_computer_action = 107;
   }
 }
 

@@ -117,6 +117,12 @@ message Config {
        *    where one CLIENT_BASE acts as a more powerful base station, such as an attic/roof node.
        */
       CLIENT_BASE = 12;
+
+      /*
+       * Description: Bicycle computer terminal with wheel sensor and ride metrics.
+       * Technical Details: Optimized defaults for handlebar OLED devices with GPS power policy.
+       */
+      BIKE_COMPUTER = 13;
     }
 
     /*

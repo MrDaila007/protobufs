@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package meshtastic;
+
+option csharp_namespace = "Meshtastic.Protobufs";
+option go_package = "github.com/meshtastic/go/generated";
+option java_outer_classname = "BikeComputerProtos";
+option java_package = "org.meshtastic.proto";
+option swift_prefix = "";
+
+/*
+ * Persistent bike computer settings exposed over Admin/BLE.
+ * Firmware stores the authoritative copy in /prefs/bike.state.
+ */
+message BikeComputerConfig {
+  /* Master enable for wheel sensor processing */
+  bool enabled = 1;
+
+  /* Hall sensor on wheel */
+  bool wheel_sensor_enabled = 2;
+
+  /* Wheel circumference in millimeters (500-3000) */
+  uint32 wheel_circumference_mm = 3;
+}
+
+enum BikeRideState {
+  BIKE_RIDE_STOPPED = 0;
+  BIKE_RIDE_MOVING = 1;
+  BIKE_RIDE_PAUSED = 2;
+}
+
+/*
+ * Live ride metrics for phone dashboard polling.
+ */
+message BikeComputerMetrics {
+  float current_speed_kmh = 1;
+  float avg_speed_kmh = 2;
+  float max_speed_kmh = 3;
+  uint32 trip_distance_m = 4;
+  uint32 total_odometer_m = 5;
+  uint32 ride_moving_secs = 6;
+  uint32 ride_elapsed_secs = 7;
+  BikeRideState ride_state = 8;
+  bool ride_recording = 9;
+}
+
+enum BikeComputerActionType {
+  BIKE_ACTION_NONE = 0;
+  BIKE_ACTION_RESET_TRIP = 1;
+  BIKE_ACTION_RESET_ODOMETER = 2;
+  BIKE_ACTION_START_RIDE = 3;
+  BIKE_ACTION_STOP_RIDE = 4;
+}
+
+message BikeComputerAction {
+  BikeComputerActionType action = 1;
+}
